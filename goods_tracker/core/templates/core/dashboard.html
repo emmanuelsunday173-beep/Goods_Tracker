@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard — TrackIt{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+
+{% if orders %}
+<table class="table">
+  <thead>
+    <tr><th>Tracking #</th><th>Item</th><th>Category</th><th>Status</th><th>Updated</th></tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td><a href="{% url 'order_detail' order.tracking_number %}">{{ order.tracking_number }}</a></td>
+      <td>{{ order.item_name }}</td>
+      <td>{{ order.get_category_display }}</td>
+      <td><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+      <td>{{ order.updated_at|date:"M d, Y H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No orders yet. Once you place an order it will show up here.</p>
+{% endif %}
+
+<div class="section-header">
+  <h2>Recent Complaints</h2>
+  <a href="{% url 'complaint_new' %}" class="btn btn-sm">File a complaint</a>
+</div>
+
+{% if complaints %}
+<ul class="complaint-list">
+  {% for c in complaints %}
+  <li>
+    <strong>{{ c.reference }}</strong> — {{ c.subject }}
+    <span class="badge badge-{{ c.status }}">{{ c.get_status_display }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No complaints filed.</p>
+{% endif %}
+{% endblock %}

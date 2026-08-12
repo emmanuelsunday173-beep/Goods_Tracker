@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ order.tracking_number }} — TrackIt{% endblock %}
+{% block content %}
+<a href="{% url 'dashboard' %}" class="back-link">&larr; Back to dashboard</a>
+<h1>{{ order.item_name }}</h1>
+<p class="muted">Tracking number: <strong>{{ order.tracking_number }}</strong></p>
+
+<div class="timeline">
+  {% for step in timeline %}
+  <div class="timeline-step {% if forloop.counter0 <= current_index %}done{% endif %}">
+    <div class="dot"></div>
+    <span>{{ step|title }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+{% if order.status == 'cancelled' %}
+<p class="badge badge-cancelled">Cancelled</p>
+{% endif %}
+
+<h3>Details</h3>
+<p>{{ order.description|default:"No additional details provided." }}</p>
+<p class="muted">Last updated: {{ order.updated_at|date:"M d, Y H:i" }}</p>
+
+<a href="{% url 'complaint_new' %}" class="btn btn-sm">Have an issue with this order? File a complaint</a>
+{% endblock %}
